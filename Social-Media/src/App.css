@@ -1,0 +1,32 @@
+/* Whole app */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Middle section (Sidebar + Content) */
+.main-layout {
+  display: flex;
+  flex: 1;
+}
+
+/* Page content */
+.page-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.post-card{
+  margin: 20px;
+}
+
+.hashtag{
+  margin:0px 3px 
+}
+
+.create-post{
+  width: 60%;
+  margin:10%;
+}
