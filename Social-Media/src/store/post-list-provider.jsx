@@ -11,7 +11,7 @@ export const Postlist = createContext({
 const postlistReducer = (currPostList, action) => {
   switch (action.type) {
     case "ADD_POST":
-      return [...currPostList, action.post];
+      return [...currPostList, action.payload];
     case "DELETE_POST":
       return currPostList.filter(post => post.id !== action.id);
     default:
@@ -23,9 +23,21 @@ const postlistReducer = (currPostList, action) => {
 const PostlistProvider = ({ children }) => {
   const [postlist, dispatchPostlist] = useReducer(postlistReducer, DEFAULT_POST_LIST);
 
-  const addPost = (post) => {
-    dispatchPostlist({ type: "ADD_POST", post });
-  };
+ const addPost = (userId, postTitle, postReactions, postBody, postTags) => {
+  console.log(userId, postTitle, postReactions, postBody, postTags);
+  dispatchPostlist({
+    type:"ADD_POST",
+    payload:{
+    id: Date.now(),
+    title: postTitle,
+    body: postBody,
+    reactions: postReactions,
+    userid: userId,
+    tags: postTags,
+    }
+  })
+};
+
 
   const deletePost = (id) => {
     console.log(`delete post called for${id}`)
